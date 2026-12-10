@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+management:
+  health:
+    mail:
+      enabled: false
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  mail:
+    host: localhost
+    port: 2525
+    test-connection: false
+  security:
+    oauth2:
+      authorized-redirect-uris: http://localhost:3000/auth/oauth2/callback
+      remember-me: true
+
+jwt:
+  signerKey: ${JWT_SIGNING_KEY}
+  valid-duration: 7200
+  refreshable-duration: 72000
+
+file-storage:
+  upload-dir: uploads/bus-images
+  image-url-prefix: /api/bus-images
+
+chatbot:
+  ai:
+    api:
+      url: http://localhost:5000
+
+payment:
+  vnpay:
+    return-url: http://localhost:8080/api/payments/return/vnpay

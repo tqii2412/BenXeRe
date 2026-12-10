@@ -1,0 +1,14 @@
+.codex/
+.codex-temp/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Generated artifacts and local data
+/benxere-backend/target/
+/benxere-backend/uploads/
+/benxere-backend/benxere_backend_full_20260421_005908.sql
+/benxere-frontend-web/node_modules/
+/benxere-frontend-web/build/
